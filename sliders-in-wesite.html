@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Image Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        /* Slider container */
+        .slider {
+            width: 80%;
+            max-width: 900px;
+            height: 450px;
+            margin: 50px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Slider images */
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slides img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+            animation: fade 1s;
+            background-color: #1f1818;
+        }
+
+        .slides img.active {
+            display: block;
+        }
+
+        /* Fade animation */
+        @keyframes fade {
+            from {
+                opacity: 0.4;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Previous and Next buttons */
+        .btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .btn:hover {
+            background: black;
+        }
+
+        /* Navigation dots */
+        .dots {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 5px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        .dot.active {
+            background: #007bff;
+            opacity: 1;
+        }
+        
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .slider {
+                width: 95%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center; margin-top:30px;">My Image Slider</h2>
+
+    <div class="slider" id="slider">
+        <div class="slides">
+            <img src="images.jpg" alt="Image 1">
+            <img src="hand-drawn-chemistry-background_23-2148164901 - Copy.avif" alt="Image 2">
+            <img src="background_23-2148164901 - Copy.avif" alt="Image 3">
+             <img src="set-hand-drawn-biology-science-doodle-elements-vector-illustrations-circle-composition_543394-1379 - Copy.avif" alt="Image 3">
+                 </div>
+             <button class="btn prev" onclick="changeSlide(-1)">
+              &#10094;
+             </button>
+
+
+          <button class="btn next" onclick="changeSlide(1)">
+         &#10095;
+         </button>
+
+         <div class="dots">
+            <span class="dot active" onclick="showSlide(0)"></span>
+            <span class="dot" onclick="showSlide(1)"></span>
+            <span class="dot" onclick="showSlide(2)"></span>
+         </div>
+        </div>
+        <script>
+            let images = document.querySelectorAll(".slides img");
+            let dots = document.querySelectorAll(".dot");
+
+            let currentIndex = 0;
+        let timer;
+
+        // Function to display a slide
+        function showSlide(index) {
+
+            // Hide all images and deactivate dots
+            images.forEach(img => img.classList.remove("active"));
+            dots.forEach(dot => dot.classList.remove("active"));
+
+            // Update current slide
+            currentIndex = (index + images.length) % images.length;
+
+            // Show selected image and dot
+            images[currentIndex].classList.add("active");
+            dots[currentIndex].classList.add("active");
+        }
+
+        // Next and Previous buttons
+        function changeSlide(step) {
+            showSlide(currentIndex + step);
+            startSlider();
+        }
+
+        // Automatic slideshow
+        function startSlider() {
+            clearInterval(timer);
+
+            timer = setInterval(function () {
+                showSlide(currentIndex + 1);
+            }, 3000);
+        }
+
+        // Pause slider when mouse enters
+        document.getElementById("slider").addEventListener("mouseenter", function () {
+            clearInterval(timer);
+        });
+
+        // Resume slider when mouse leaves
+        document.getElementById("slider").addEventListener("mouseleave", function () {
+            startSlider();
+        });
+
+        // Start slideshow
+        startSlider();
+
+        </script>
+   
+</body>
+</html>
