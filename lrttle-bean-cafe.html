@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Bean Cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav" class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Little Bean Cafe</a>
+      <button class="navbar-toggler" data-toggle="collapse" data-target="#links" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="links">
+        <ul class="navbar-nav ml-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header id="home">
+      <div class="container pt-5">
+        <div class="row align-items-end">
+          <div class="col-lg-7 mb-5 pb-lg-5">
+            <p id="greeting" class="label">Welcome to Little Bean Cafe</p>
+            <h1 class="mb-4">Fresh coffee, warm snacks and a <span class="hl">seat for you</span></h1>
+            <p class="lead mb-4">
+              Mia and Leo run a small neighbourhood cafe. Read about our cafe and browse our drinks and snacks below.
+            </p>
+            <a class="btn btn-primary mr-2 mb-2" href="#menu">See the menu</a>
+            <a class="btn btn-outline-primary mb-2" href="#about">About us</a>
+          </div>
+          <div class="col-lg-5">
+            <img src="images/hero.jpg" class="img-fluid" alt="Inside a bright cafe with a marble counter, wooden stools and a round table">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row rule pt-4">
+          <div class="col-md-3 mb-3">
+            <p class="label">About</p>
+          </div>
+          <div class="col-md-9">
+            <p class="big">
+              We make small, friendly drinks and snacks for people who need a quiet minute. Everything is made fresh each morning and served with a smile.
+            </p>
+            <div class="row mt-4">
+              <div class="col-md-6 mb-3">
+                <p class="label mb-1">Our vision</p>
+                <p class="mb-0">
+                  A cafe where every visit feels like a small break, and where anyone can find a drink they like in under a minute.
+                </p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <p class="label mb-1">Our promise</p>
+                <p class="mb-0">
+                  Fresh every morning, clear prices in US dollars, and a page that is easy for everyone to use.
+                </p>
+              </div>
+            </div>
+            <p class="mt-2">
+              <span class="label">Fun fact</span><br>
+              Our cold brew steeps for twelve hours, so we start it the evening before.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="py-5">
+      <div class="container">
+        <div class="row rule pt-4">
+          <div class="col-md-3 mb-3">
+            <p class="label">Menu</p>
+          </div>
+          <div class="col-md-9">
+            <h2 class="mb-2">What we serve</h2>
+            <p class="mb-4">All prices are in US dollars (USD $).</p>
+
+            <div class="row">
+              <!-- Hot Drinks (2) -->
+              <div class="col-md-6 mb-5 project hot">
+                <img src="images/cappuccino.jpg" class="img-fluid mb-3" alt="A white cup of cappuccino with a light foam pattern on a saucer with a spoon" loading="lazy">
+                <p class="label mb-1">Hot &middot; USD $3.50</p>
+                <h5>Cappuccino</h5>
+                <p>One shot of espresso, hot milk and a thick cap of foam. A classic for slow mornings.</p>
+              </div>
+
+              <div class="col-md-6 mb-5 project hot">
+                <img src="images/hot-chocolate.jpg" class="img-fluid mb-3" alt="A cream mug of hot chocolate topped with a big swirl of whipped cream" loading="lazy">
+                <p class="label mb-1">Hot &middot; USD $3.75</p>
+                <h5>Hot Chocolate</h5>
+                <p>Melted dark chocolate, warm milk and whipped cream. No coffee, so it is just right for kids.</p>
+              </div>
+
+              <!-- Cold Drinks (2) -->
+              <div class="col-md-6 mb-5 project cold">
+                <img src="images/iced-coffee.jpg" class="img-fluid mb-3" alt="A tall glass of iced milk coffee with ice and a straw" loading="lazy">
+                <p class="label mb-1">Cold &middot; USD $3.75</p>
+                <h5>Iced Coffee</h5>
+                <p>Strong coffee poured over ice with a splash of milk. Cool, sweet and ready to go.</p>
+              </div>
+
+              <div class="col-md-6 mb-5 project cold">
+                <img src="images/cold-brew.jpg" class="img-fluid mb-3" alt="A glass of cold brew coffee with cream on top and a blue and white straw" loading="lazy">
+                <p class="label mb-1">Cold &middot; USD $4.25</p>
+                <h5>Cold Brew</h5>
+                <p>Coffee steeped in cold water for twelve hours. Smooth, dark and not bitter.</p>
+              </div>
+
+              <!-- Snacks (2) -->
+              <div class="col-md-6 mb-5 project snacks">
+                <img src="images/croissant.jpg" class="img-fluid mb-3" alt="A pile of golden butter croissants" loading="lazy">
+                <p class="label mb-1">Snack &middot; USD $2.75</p>
+                <h5>Butter Croissant</h5>
+                <p>Crisp on the outside, soft inside, and still warm from the oven. A classic French pastry.</p>
